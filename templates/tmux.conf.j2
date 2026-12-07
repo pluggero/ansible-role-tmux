@@ -9,9 +9,9 @@ set -g mode-keys   vi
 
 # rebind main key: {{ tmux_prefix }}
 unbind C-b
-set -g prefix {{ tmux_prefix }}
+set -g prefix '{{ tmux_prefix }}'
 bind -N "Send the prefix key through to the application" \
-  {{ tmux_prefix }} send-prefix
+  '{{ tmux_prefix }}' send-prefix
 
 set  -g mouse             on
 setw -g aggressive-resize off
@@ -38,13 +38,13 @@ bind k select-pane -U
 bind l select-pane -R
 
 unbind %
-bind {{ tmux_split_horizontal }} split-window -h
+bind '{{ tmux_split_horizontal }}' split-window -h
 
 unbind '"'
-bind {{ tmux_split_vertical }} split-window -v
+bind '{{ tmux_split_vertical }}' split-window -v
 
 unbind r
-bind r source-file {{ tmux_config_file }}
+bind r source-file '{{ tmux_config_file }}'
 
 bind -r j resize-pane -D 5
 bind -r k resize-pane -U 5
@@ -60,9 +60,9 @@ bind S command-prompt -p "Send pane to:" "join-pane -t :'%%'"
 # Custom key bindings
 {% for binding in tmux_key_bindings %}
 {% if ';' in binding.command %}
-bind {{ binding.flags | default('') }} {{ binding.key }} {{ binding.command | replace(' \\;', ' \\; \\\n  ') }}
+bind {{ binding.flags | default('') }} '{{ binding.key }}' {{ binding.command | replace(' \\;', ' \\; \\\n  ') }}
 {% else %}
-bind {{ binding.flags | default('') }} {{ binding.key }} {{ binding.command }}
+bind {{ binding.flags | default('') }} '{{ binding.key }}' {{ binding.command }}
 {% endif %}
 {% endfor %}
 
